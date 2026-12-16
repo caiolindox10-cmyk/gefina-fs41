@@ -1,7 +1,8 @@
 import express from 'express';
-import { join } from 'node:path';
 
-import InvoiceRouter from './invoice.route.ts';
+import InvoiceRouter from './routes/invoice.route.ts';
+
+import { join } from 'node:path';
 
 const app = express();
 
@@ -16,7 +17,7 @@ app.get('/api/health', (_request, response) => {
 
 app.use('/api/invoices', InvoiceRouter);
 
-app.use(express.static(join(import.meta.dirname, '..', 'web', 'dist')));
+app.use(express.static(join(import.meta.dirname, '..', './web', './dist')));
 
 app.use((_request, response) => {
   response.status(404).json({
