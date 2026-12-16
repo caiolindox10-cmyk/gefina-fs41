@@ -1,8 +1,10 @@
 import { Router } from 'express';
 
-import { findAllInvoices, findInvoiceById } from './invoice.service.ts';
+import { findAllInvoices, findInvoiceById } from '../services/invoice.service.ts';
 
 const router = Router();
+
+// localhost:3000/api/invoices/
 
 router.get('/', (_request, response) => {
   const invoices = findAllInvoices();
@@ -12,6 +14,7 @@ router.get('/', (_request, response) => {
 
 router.get('/:id', (request, response) => {
   const id = Number(request.params.id);
+
   const invoice = findInvoiceById(id);
 
   if (!invoice) {

@@ -18,3 +18,7 @@ O Gefina registra os clientes de uma organização e as faturas emitidas contra 
 - Recuperação de senha
 - Envio de arquivo de imagem
 - Representação gráfica de séries temporais
+
+## Publicação
+
+O serviço está configurado como Blueprint em `render.yaml`. O endereço público deste repositório será incluído após a criação e validação do serviço no Render.
