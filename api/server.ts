@@ -1,4 +1,5 @@
 import express from 'express';
+import { join } from 'node:path';
 
 import InvoiceRouter from './invoice.route.ts';
 
@@ -13,7 +14,9 @@ app.get('/api/health', (_request, response) => {
   });
 });
 
-app.use(InvoiceRouter);
+app.use('/api/invoices', InvoiceRouter);
+
+app.use(express.static(join(import.meta.dirname, '..', 'web', 'dist')));
 
 app.use((_request, response) => {
   response.status(404).json({
@@ -24,4 +27,5 @@ app.use((_request, response) => {
   });
 });
 
-app.listen(3000);
+const port = Number(process.env.PORT) || 3000;
+app.listen(port);
