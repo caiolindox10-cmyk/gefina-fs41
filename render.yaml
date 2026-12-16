@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: gefina-fs41
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci --prefix api && npm ci --prefix web && npm run build --prefix web
+    startCommand: npm start --prefix api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: NODE_ENV
+        value: production
