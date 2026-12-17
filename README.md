@@ -19,6 +19,42 @@ O Gefina registra os clientes de uma organização e as faturas emitidas contra 
 - Envio de arquivo de imagem
 - Representação gráfica de séries temporais
 
-## Publicação
+## Estrutura
 
-O serviço está configurado como Blueprint em `render.yaml`. O endereço público deste repositório será incluído após a criação e validação do serviço no Render.
+```text
+api/
+├── routes/
+│   └── invoice.route.ts
+├── services/
+│   └── invoice.service.ts
+└── server.ts
+
+web/src/
+├── components/
+├── pages/
+├── types/
+├── App.tsx
+├── main.tsx
+└── utils.ts
+```
+
+## Verificações locais
+
+```bash
+npm run check
+npm run check --prefix api
+npm run check --prefix web
+npm run build --prefix web
+```
+
+## Publicação no Render
+
+O repositório contém um Blueprint em `render.yaml`.
+
+- Serviço: `gefina-fs41-caiolindox10`
+- Branch: `main`
+- Build: `npm ci --prefix api && npm ci --prefix web && npm run build --prefix web`
+- Start: `npm start --prefix api`
+- Health check: `/api/health`
+
+O serviço ainda precisa ser criado no painel do Render. O endereço público será adicionado aqui depois que o primeiro deploy for concluído e validado.
