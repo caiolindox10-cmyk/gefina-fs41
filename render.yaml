@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: gefina-fs41
+    name: gefina-fs41-caiolindox10
     runtime: node
     plan: free
     branch: main
